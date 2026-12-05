@@ -6,6 +6,8 @@ Superposición de la imagen del complemento de YITH sobre la foto principal del 
 
 Pensado para tiendas que ofrecen un bordado, un estampado o un parche: el cliente elige una opción con imagen en **YITH WooCommerce Product Add-ons & Extra Options Premium** y ve al momento cómo queda sobre la prenda.
 
+**Documentación completa y descarga:** [sergioweb.es/plugins/sw-image-layer-for-yith](https://sergioweb.es/plugins/sw-image-layer-for-yith/) · Desarrollado por [SergioWeb](https://sergioweb.es/)
+
 **[⬇ Descargar el plugin (última versión)](https://github.com/pro100zv-debug/sw-image-layer-for-yith/releases/latest/download/sw-image-layer-for-yith.zip)**
 
 ## Qué hace
@@ -119,7 +121,7 @@ Los colores y medidas son variables CSS. Ejemplo para el CSS del tema:
 
 ## Autor
 
-[Sergio](https://sergioweb.es/)
+[SergioWeb](https://sergioweb.es/)
 
 ## Licencia
 
