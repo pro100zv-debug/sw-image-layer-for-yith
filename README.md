@@ -18,7 +18,7 @@ Pensado para tiendas que ofrecen un bordado, un estampado o un parche: el client
 - La imagen se mantiene al cambiar de color (variación).
 - En móvil, si la galería es un carrusel, vuelve a la primera foto al elegir una opción.
 - Al elegir una opción, la página sube hasta la foto para que el cliente vea el resultado.
-- La imagen elegida también se ve en la foto ampliada (lightbox), con zoom.
+- La imagen elegida también se ve en la foto ampliada (lightbox), con zoom. Si el tema no tiene lightbox, el plugin abre la foto en su propio visor, con botón de cerrar.
 - Mientras hay imagen elegida, el zoom al pasar el ratón no se muestra sobre la primera foto.
 - **Buscador** encima de la lista: no distingue mayúsculas ni tildes («aguila» encuentra «Águila»).
 - Lista con un número fijo de filas visibles y desplazamiento, para que el botón de compra no quede muy abajo.
@@ -83,6 +83,9 @@ Los colores y medidas son variables CSS. Ejemplo para el CSS del tema:
 4. Sube los cambios a `main`. La acción «Publicar versión» crea el release `vX.Y.Z` con el ZIP; los sitios ven «Actualizar» en Plugins.
 
 ## Cambios
+
+### 1.4.0
+- Si el tema no tiene lightbox, la foto con la imagen elegida se abre en un visor propio a pantalla completa en lugar de abrir el archivo de la foto. Se cierra con la X, con un clic fuera de la foto, con Esc o con «Atrás».
 
 ### 1.3.0
 - Al elegir una opción, la página sube hasta la foto del producto para que el cliente vea el resultado (en ordenador y en móvil). Se puede desactivar en los ajustes.

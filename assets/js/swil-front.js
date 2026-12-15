@@ -362,11 +362,138 @@
 			big.url = url;
 			if (lastSrc === src && getFigure()[0] === fig) {
 				setBigAttrs($link, $img, url);
+				if (viewer) {
+					viewer.img.src = url;
+				}
 			}
 		}).catch(function () {
 			/* Imagen de otro dominio sin permiso, por ejemplo: se queda la foto normal */
 			big.loading = '';
 		});
+	}
+
+	/* ---------- Visor propio ----------
+	 * Si el tema no tiene lightbox, el clic abriría el archivo de la foto sin
+	 * forma de cerrarlo. En ese caso se muestra aquí a pantalla completa.
+	 * Se cierra con la X, con un clic fuera de la foto, con Esc o con «Atrás».
+	 */
+	var viewer = null;
+
+	function viewerKeys(e) {
+		if (e.key === 'Escape') {
+			e.preventDefault();
+			closeViewer();
+		} else if (e.key === 'Tab') {
+			/* La X es el único control: el foco no sale del visor */
+			e.preventDefault();
+			viewer.button.focus();
+		}
+	}
+
+	function toggleViewerZoom(e) {
+		var box = viewer.box, img = viewer.img;
+		var r = img.getBoundingClientRect();
+		if (box.classList.contains('swil-viewer--zoom')) {
+			box.classList.remove('swil-viewer--zoom');
+			return;
+		}
+		if (img.naturalWidth <= r.width + 1) {
+			return;
+		}
+		var fx = (e.clientX - r.left) / r.width;
+		var fy = (e.clientY - r.top) / r.height;
+		box.classList.add('swil-viewer--zoom');
+		/* El punto pulsado queda en el centro de la pantalla */
+		viewer.stage.scrollLeft = img.offsetLeft + img.offsetWidth * fx - viewer.stage.clientWidth / 2;
+		viewer.stage.scrollTop = img.offsetTop + img.offsetHeight * fy - viewer.stage.clientHeight / 2;
+	}
+
+	function openViewer(url, alt) {
+		if (viewer) {
+			return;
+		}
+		var box = document.createElement('div');
+		box.className = 'swil-viewer';
+		box.setAttribute('role', 'dialog');
+		box.setAttribute('aria-modal', 'true');
+		box.innerHTML =
+			'<div class="swil-viewer__stage"><img class="swil-viewer__img"></div>' +
+			'<button type="button" class="swil-viewer__close">' +
+			'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>' +
+			'</button>';
+
+		viewer = {
+			box: box,
+			stage: box.querySelector('.swil-viewer__stage'),
+			img: box.querySelector('.swil-viewer__img'),
+			button: box.querySelector('.swil-viewer__close'),
+			focus: document.activeElement,
+			overflow: document.documentElement.style.overflow
+		};
+		viewer.img.alt = alt || '';
+		viewer.img.src = url;
+		viewer.button.setAttribute('aria-label', C.closeText || 'Close');
+		if (alt) {
+			box.setAttribute('aria-label', alt);
+		}
+
+		box.addEventListener('click', function (e) {
+			e.stopPropagation();
+			if (e.target === viewer.img) {
+				toggleViewerZoom(e);
+			} else {
+				closeViewer();
+			}
+		});
+		document.addEventListener('keydown', viewerKeys, true);
+
+		document.body.appendChild(box);
+		document.documentElement.style.overflow = 'hidden';
+		viewer.button.focus({ preventScroll: true });
+
+		/* «Atrás» del móvil cierra el visor sin salir del producto */
+		window.history.pushState({ swilViewer: true }, '');
+	}
+
+	function removeViewer() {
+		if (!viewer) {
+			return;
+		}
+		var v = viewer;
+		viewer = null;
+		document.removeEventListener('keydown', viewerKeys, true);
+		v.box.parentNode.removeChild(v.box);
+		document.documentElement.style.overflow = v.overflow;
+		if (v.focus && v.focus.focus) {
+			v.focus.focus({ preventScroll: true });
+		}
+	}
+
+	function closeViewer() {
+		var own = window.history.state && window.history.state.swilViewer;
+		removeViewer();
+		if (own) {
+			window.history.back();
+		}
+	}
+
+	/* En window: se ejecuta después del tema. Si un lightbox ya ha atendido el clic, no se hace nada. */
+	function onPhotoClick(e) {
+		if (!LIGHTBOX || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+			return;
+		}
+		var link = e.target.closest ? e.target.closest('a') : null;
+		var fig = getFigure()[0];
+		if (!link || !fig || !fig.contains(link) || !fig.classList.contains('swil-has-layer')) {
+			return;
+		}
+		var url = link.getAttribute('href');
+		if (!url || url.charAt(0) === '#') {
+			return;
+		}
+		e.preventDefault();
+		var img = link.querySelector('img');
+		openViewer(url, img ? img.alt : '');
 	}
 
 	function renderLayer(src) {
@@ -465,6 +592,9 @@
 
 	$(function () {
 		refresh();
+
+		window.addEventListener('click', onPhotoClick);
+		window.addEventListener('popstate', removeViewer);
 
 		$(document).on('click change', ADDON + ' ' + OPTION + ', ' + ADDON + ' ' + INPUT, function (e) {
 			if (e.originalEvent) {
