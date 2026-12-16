@@ -377,6 +377,92 @@
 	display: none !important;
 }
 
+/* ---------- Lista plegada: resumen de la opción elegida ---------- */
+
+.swil-chosen {
+	display: none;
+}
+
+.swil-addon.swil-collapsed .addon-header,
+.swil-addon.swil-collapsed .options-container {
+	display: none !important;
+}
+
+.swil-addon.swil-collapsed .swil-chosen {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 10px 14px;
+	border: 1px solid var(--swil-border);
+	background: #fff;
+}
+
+.swil-chosen__img {
+	display: block;
+	flex: 0 0 var(--swil-thumb);
+	width: var(--swil-thumb) !important;
+	max-width: none !important;
+	height: var(--swil-thumb) !important;
+	margin: 0 !important;
+	object-fit: contain;
+}
+
+.swil-chosen__img[hidden] {
+	display: none !important;
+}
+
+.swil-chosen__body {
+	min-width: 0;
+}
+
+.swil-chosen__text {
+	margin: 0 !important;
+	font-size: 15px;
+	line-height: 1.35;
+	color: var(--swil-text);
+}
+
+.swil-chosen__name {
+	font-weight: 700;
+	color: var(--swil-text);
+}
+
+.swil-chosen__change {
+	display: inline-block !important;
+	width: auto !important;
+	min-width: 0 !important;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 4px 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+	font-family: inherit !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.35 !important;
+	letter-spacing: 0 !important;
+	text-align: left !important;
+	text-decoration: underline !important;
+	text-transform: none !important;
+	text-underline-offset: 3px;
+	color: var(--swil-accent) !important;
+	cursor: pointer;
+}
+
+.swil-chosen__change:hover {
+	text-decoration: none !important;
+}
+
+.swil-chosen__change:focus-visible {
+	outline: 2px solid var(--swil-accent) !important;
+	outline-offset: 2px;
+}
+
 @media (max-width: 767px) {
 	.swil-addon .yith-wapo-option label {
 		font-size: 14px !important;

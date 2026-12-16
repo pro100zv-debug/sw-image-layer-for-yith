@@ -48,6 +48,8 @@ class SWIL_Frontend {
 			'rows'        => max( 2, min( 20, absint( SWIL_Settings::get( 'rows' ) ) ) ),
 			'placeholder' => (string) SWIL_Settings::get( 'placeholder' ),
 			'emptyText'   => (string) SWIL_Settings::get( 'empty_text' ),
+			'chosenText'  => (string) SWIL_Settings::get( 'chosen_text' ),
+			'changeText'  => (string) SWIL_Settings::get( 'change_text' ),
 			'closeText'   => __( 'Close', 'sw-image-layer-for-yith' ),
 			'hint'        => (string) get_option( 'swil_hint', SWIL_Settings::defaults()['hint'] ),
 		);

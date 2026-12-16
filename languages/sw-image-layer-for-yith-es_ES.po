@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SW Image Layer for YITH Product 1.4.0\n"
+"Project-Id-Version: SW Image Layer for YITH Product 1.5.0\n"
 "Report-Msgid-Bugs-To: https://github.com/pro100zv-debug/sw-image-layer-for-yith/issues\n"
 "POT-Creation-Date: 2026-11-04 13:25+0000\n"
 "PO-Revision-Date: 2026-11-04 13:25+0000\n"
@@ -164,3 +164,21 @@ msgstr "Mostrar la imagen también al abrir la foto ampliada (lightbox)"
 
 msgid "Close"
 msgstr "Cerrar"
+
+msgid "Chosen option:"
+msgstr "Escudo elegido:"
+
+msgid "Change option"
+msgstr "Cambiar escudo"
+
+msgid "Folded list text"
+msgstr "Texto con la lista plegada"
+
+msgid "Shown next to the name of the chosen option when the customer folds the list by clicking «Yes» again."
+msgstr "Se muestra junto al nombre de la opción elegida cuando el cliente pliega la lista con otro clic en «Sí»."
+
+msgid "Change link text"
+msgstr "Texto del enlace para cambiar"
+
+msgid "Opens the list again to choose another option."
+msgstr "Vuelve a abrir la lista para elegir otra opción."

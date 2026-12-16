@@ -23,6 +23,7 @@ Pensado para tiendas que ofrecen un bordado, un estampado o un parche: el client
 - **Buscador** encima de la lista: no distingue mayúsculas ni tildes («aguila» encuentra «Águila»).
 - Lista con un número fijo de filas visibles y desplazamiento, para que el botón de compra no quede muy abajo.
 - Texto de ayuda en lugar del aviso de error de YITH; desaparece al elegir una opción.
+- Con una opción elegida, otro clic en «Sí» solo **pliega la lista**: la elección, el precio y la imagen se mantienen. En su lugar se ve la opción elegida con un enlace para cambiarla.
 - Si YITH oculta la lista (por ejemplo, el cliente cambia «Sí» por «No»), se borran la opción elegida, la búsqueda y la imagen.
 
 El precio, el carrito, el pedido y los correos los gestiona YITH como siempre.
@@ -75,6 +76,8 @@ Los colores y medidas son variables CSS. Ejemplo para el CSS del tema:
 }
 ```
 
+Mientras la lista está plegada, la opción «Sí» lleva la clase `swil-folded`. Sirve, por ejemplo, para girar una flecha añadida desde el tema.
+
 ## Publicar una versión
 
 1. Sube el número en `Version:` de `sw-image-layer-for-yith.php` y en `SWIL_VERSION`.
@@ -83,6 +86,10 @@ Los colores y medidas son variables CSS. Ejemplo para el CSS del tema:
 4. Sube los cambios a `main`. La acción «Publicar versión» crea el release `vX.Y.Z` con el ZIP; los sitios ven «Actualizar» en Plugins.
 
 ## Cambios
+
+### 1.5.0
+- Con una opción elegida, otro clic en «Sí» ya no la borra: solo pliega o despliega la lista. La elección, el precio y la imagen sobre la foto se mantienen; para quitarlos, el cliente elige «No».
+- Con la lista plegada se muestra la opción elegida (imagen y nombre) con un enlace para cambiarla. Los dos textos se pueden editar en los ajustes.
 
 ### 1.4.0
 - Si el tema no tiene lightbox, la foto con la imagen elegida se abre en un visor propio a pantalla completa en lugar de abrir el archivo de la foto. Se cierra con la X, con un clic fuera de la foto, con Esc o con «Atrás».

@@ -7,6 +7,8 @@
  *    foto de la galería (posición y ancho en % del producto).
  * 3. Si YITH oculta la lista (por ejemplo, se elige «No»), borra la
  *    opción elegida, el buscador y la imagen.
+ * 4. Con una opción elegida, otro clic en el «Sí» solo pliega o despliega
+ *    la lista: la elección, el precio y la imagen se mantienen.
  */
 (function ($) {
 	'use strict';
@@ -35,6 +37,9 @@
 	var lastSrc = '';
 	var queued = false;
 
+	/* Lista plegada por el cliente (solo visual: YITH conserva la elección) */
+	var collapsed = false;
+
 	function norm(s) {
 		s = (s || '').toString();
 		if (s.normalize) {
@@ -61,6 +66,101 @@
 		}).first();
 	}
 
+	function optionName($o) {
+		return $.trim($o.find('label').first().text() || $o.find(INPUT).val() || '');
+	}
+
+	/* ---------- Plegar la lista ---------- */
+
+	/*
+	 * ¿Es esta opción la que hace aparecer la lista? YITH lo indica en el propio
+	 * complemento: data-conditional_rule_addon="12-1" (varias, separadas por «|»).
+	 */
+	function isTrigger($a, option) {
+		var rules = String($a.attr('data-conditional_rule_addon') || '').split('|');
+		var states = String($a.attr('data-conditional_rule_addon_is') || '').split('|');
+		var id = (option.id || '').replace('yith-wapo-option-', '');
+		var pos = rules.indexOf(id);
+		return id !== '' && pos !== -1 && states[pos] === 'selected' &&
+			$a.attr('data-conditional_logic_display') !== 'hide';
+	}
+
+	function setCollapsed($a, value) {
+		collapsed = value;
+		if (!value) {
+			/* Al volver a abrir: lista completa, con la opción elegida a la vista */
+			$a.find('.swil-search input').val('');
+			filter($a, '');
+		}
+		refresh();
+		if (!value) {
+			var list = $a.find('.options')[0];
+			var selected = getSelected($a)[0];
+			if (list && selected) {
+				list.scrollTop += selected.getBoundingClientRect().top - list.getBoundingClientRect().top -
+					(list.clientHeight - selected.offsetHeight) / 2;
+			}
+		}
+	}
+
+	/*
+	 * Fase de captura: se ejecuta antes que YITH, que con un segundo clic en «Sí»
+	 * quitaría la selección. También evita que YITH valide el formulario al pulsar
+	 * «Cambiar» (lo hace con cualquier botón dentro de form.cart).
+	 */
+	function onToggleClick(e) {
+		var t = e.target;
+		if (!t || !t.closest) {
+			return;
+		}
+		var $a = getAddon();
+		if (!$a.length) {
+			return;
+		}
+
+		if (t.closest(ADDON + ' .swil-chosen__change')) {
+			e.preventDefault();
+			e.stopImmediatePropagation();
+			setCollapsed($a, false);
+			return;
+		}
+
+		/* YITH hace clic por su cuenta en el input: solo cuenta el clic en la etiqueta */
+		var option = t.closest(OPTION);
+		if (!option || !t.closest('.label') || t.tagName === 'INPUT' || !isTrigger($a, option)) {
+			return;
+		}
+		var input = option.querySelector(INPUT);
+		var on = input ? input.checked : option.classList.contains('selected');
+		if (!on || !isShown($a) || !getSelected($a).length) {
+			return;
+		}
+		e.preventDefault();
+		e.stopImmediatePropagation();
+		setCollapsed($a, !collapsed);
+	}
+
+	function renderChosen($a, $selected) {
+		var $box = $a.children('.swil-chosen');
+		if (!$box.length || !$selected.length) {
+			return;
+		}
+		var name = optionName($selected);
+		var src = $selected.find('.image-container img, img').first().attr('src') || '';
+		var key = name + '|' + src;
+		if ($box.data('swilKey') === key) {
+			return;
+		}
+		$box.data('swilKey', key);
+		$box.find('.swil-chosen__name').text(name);
+		var $img = $box.find('.swil-chosen__img');
+		if (src) {
+			$img.attr('src', src).removeAttr('hidden');
+		} else {
+			$img.removeAttr('src').attr('hidden', 'hidden');
+		}
+	}
+
 	function setup($a) {
 		if (!$a.length || $a.hasClass('swil-ready')) {
 			return;
@@ -80,6 +180,19 @@
 				$a.prepend($hint);
 			}
 		}
+
+		/* Resumen que sustituye a la lista cuando está plegada */
+		var $chosen = $(
+			'<div class="swil-chosen">' +
+			'<img class="swil-chosen__img" alt="" hidden>' +
+			'<div class="swil-chosen__body">' +
+			'<p class="swil-chosen__text"><span class="swil-chosen__label"></span> <strong class="swil-chosen__name"></strong></p>' +
+			'<button type="button" class="swil-chosen__change"></button>' +
+			'</div></div>'
+		);
+		$chosen.find('.swil-chosen__label').text(C.chosenText || '');
+		$chosen.find('.swil-chosen__change').text(C.changeText || '');
+		$a.append($chosen);
 
 		if (SEARCH && $options.length) {
 			var $search = $(
@@ -554,6 +667,17 @@
 		var hasSelection = $selected.length > 0;
 		$a.toggleClass('swil-has-selection', hasSelection);
 
+		/* Sin opción elegida o con «No», la lista deja de estar plegada */
+		if (!hasSelection) {
+			collapsed = false;
+		}
+		renderChosen($a, $selected);
+		$a.toggleClass('swil-collapsed', collapsed);
+		/* Marca en el propio «Sí», por si el tema le añade una flecha */
+		$(OPTION).filter(function () {
+			return isTrigger($a, this);
+		}).toggleClass('swil-folded', collapsed);
+
 		/* Aviso de YITH (style="display:block") → resaltar el texto de ayuda */
 		var minError = $a.find('.min-error')[0];
 		var yithError = !!(minError && minError.style.display && minError.style.display !== 'none');
@@ -593,6 +717,7 @@
 	$(function () {
 		refresh();
 
+		window.addEventListener('click', onToggleClick, true);
 		window.addEventListener('click', onPhotoClick);
 		window.addEventListener('popstate', removeViewer);
 
@@ -616,7 +741,7 @@
 		new MutationObserver(function (list) {
 			for (var i = 0; i < list.length; i++) {
 				var t = list[i].target;
-				if (t.nodeType === 1 && t.closest && t.closest('.swil-search, .swil-hint, .swil-empty')) {
+				if (t.nodeType === 1 && t.closest && t.closest('.swil-search, .swil-hint, .swil-empty, .swil-chosen')) {
 					continue;
 				}
 				schedule();
