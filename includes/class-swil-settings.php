@@ -158,18 +158,18 @@ class SWIL_Settings {
 			),
 			array(
 				'title'   => __( 'Folded list text', 'sw-image-layer-for-yith' ),
-				'desc'    => __( 'Shown next to the name of the chosen option when the customer folds the list by clicking «Yes» again.', 'sw-image-layer-for-yith' ),
+				'desc'    => __( 'Shown next to the name of the chosen option when the customer folds the list by clicking «Yes» again. Empty = standard text in the site language.', 'sw-image-layer-for-yith' ),
 				'id'      => 'swil_chosen_text',
 				'type'    => 'text',
-				'default' => $d['chosen_text'],
+				'default' => '',
 				'css'     => 'min-width:420px;',
 			),
 			array(
 				'title'   => __( 'Change link text', 'sw-image-layer-for-yith' ),
-				'desc'    => __( 'Opens the list again to choose another option.', 'sw-image-layer-for-yith' ),
+				'desc'    => __( 'Opens the list again to choose another option. Empty = standard text in the site language.', 'sw-image-layer-for-yith' ),
 				'id'      => 'swil_change_text',
 				'type'    => 'text',
-				'default' => $d['change_text'],
+				'default' => '',
 				'css'     => 'min-width:420px;',
 			),
 			array(

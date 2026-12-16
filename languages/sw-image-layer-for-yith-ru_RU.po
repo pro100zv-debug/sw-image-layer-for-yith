@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SW Image Layer for YITH Product 1.5.0\n"
+"Project-Id-Version: SW Image Layer for YITH Product 1.5.1\n"
 "Report-Msgid-Bugs-To: https://github.com/pro100zv-debug/sw-image-layer-for-yith/issues\n"
 "POT-Creation-Date: 2026-11-04 13:25+0000\n"
 "PO-Revision-Date: 2026-11-04 13:25+0000\n"
@@ -174,11 +174,11 @@ msgstr "Изменить выбор"
 msgid "Folded list text"
 msgstr "Текст при свёрнутом списке"
 
-msgid "Shown next to the name of the chosen option when the customer folds the list by clicking «Yes» again."
-msgstr "Показывается рядом с названием выбранного варианта, когда покупатель сворачивает список повторным нажатием на «Да»."
+msgid "Shown next to the name of the chosen option when the customer folds the list by clicking «Yes» again. Empty = standard text in the site language."
+msgstr "Показывается рядом с названием выбранного варианта, когда покупатель сворачивает список повторным нажатием на «Да». Пусто = стандартный текст на языке сайта."
 
 msgid "Change link text"
 msgstr "Текст ссылки для изменения"
 
-msgid "Opens the list again to choose another option."
-msgstr "Снова открывает список, чтобы выбрать другой вариант."
+msgid "Opens the list again to choose another option. Empty = standard text in the site language."
+msgstr "Снова открывает список, чтобы выбрать другой вариант. Пусто = стандартный текст на языке сайта."

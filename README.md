@@ -87,6 +87,9 @@ Mientras la lista está plegada, la opción «Sí» lleva la clase `swil-folded`
 
 ## Cambios
 
+### 1.5.1
+- Los textos de la lista plegada usan siempre el idioma del sitio si se dejan vacíos en los ajustes, aunque el administrador use otro idioma.
+
 ### 1.5.0
 - Con una opción elegida, otro clic en «Sí» ya no la borra: solo pliega o despliega la lista. La elección, el precio y la imagen sobre la foto se mantienen; para quitarlos, el cliente elige «No».
 - Con la lista plegada se muestra la opción elegida (imagen y nombre) con un enlace para cambiarla. Los dos textos se pueden editar en los ajustes.
